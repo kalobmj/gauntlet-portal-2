@@ -5,10 +5,8 @@ import java.awt.*;
 import java.util.Set;
 
 import lombok.extern.slf4j.Slf4j;
-import net.runelite.api.*;
 import net.runelite.api.GameObject;
 import net.runelite.api.Client;
-import net.runelite.api.ObjectComposition;
 import net.runelite.client.ui.overlay.*;
 
 @Slf4j
