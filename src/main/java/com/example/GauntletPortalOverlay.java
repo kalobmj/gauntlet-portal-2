@@ -34,7 +34,12 @@ public class GauntletPortalOverlay extends Overlay
     // outline it
     // fill it in (optional)
     // get kc (call kc api) (might have to update manually)
+        // - > possibly develop a function to get the api kill count, count when use kills hunleef, then manually update kc (kc api can be slow to update)
+            // -> try to reference other plugin if possible
     // display kc on portal
+    // be able to customize or pick from dropdown menu font type (comic sans)
+    // possibly have 2 different options for chest
+        // options for full / empty chest
 
     @Override
     public Dimension render(Graphics2D g)
@@ -60,9 +65,16 @@ public class GauntletPortalOverlay extends Overlay
 
             // logic for filling in will go here
 
+            if (c.fillColor().getAlpha() > 0) {
+                g.setColor(c.fillColor());
+                g.fill(hull);
+            }
+
             // Outline
             g.setColor(c.outlineColor());
             g.draw(hull);
+
+            // you will need to split up coloring by each item (figure out graphics)
 
             // have config variables for : portal color, chest color
             // both colors will have opacity settings
