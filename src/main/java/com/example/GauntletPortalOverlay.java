@@ -36,6 +36,9 @@ public class GauntletPortalOverlay extends Overlay
     // get kc (call kc api) (might have to update manually)
     // display kc on portal
 
+    // chest does NOT have different id based on if its full or not
+        // need to find if theres a way to detect if chest is full or not
+
     @Override
     public Dimension render(Graphics2D g)
     {
