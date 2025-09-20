@@ -32,9 +32,11 @@ public class GauntletPortalPlugin extends Plugin
 
 	// Set of gauntlet objects to outline
 	private final Set<GameObject> gauntletObjects = Sets.newConcurrentHashSet();
+	private final Set<GameObject> chestObject = Sets.newConcurrentHashSet();
 
 	// Integer Set of object IDs
-	private final Set<Integer> gauntletIds = Set.of(36082, 37340, 37341);
+	private final Set<Integer> gauntletIds = Set.of(36082, 37340);
+	private final int chestId = 37341;
 
 	@Provides
 	GauntletPortalConfig provideConfig(ConfigManager configManager)
@@ -43,6 +45,10 @@ public class GauntletPortalPlugin extends Plugin
 	}
 
 	Set<GameObject> getGauntletObjects() { return gauntletObjects; }
+
+//	int getChestId() { return chestId; }
+
+	Set<GameObject> getChestObject() { return chestObject; }
 
 	GauntletPortalConfig getConfig() { return config; }
 
@@ -68,6 +74,11 @@ public class GauntletPortalPlugin extends Plugin
 		if (gauntletIds.contains(obj.getId())) {
 			gauntletObjects.add(obj);
 		}
+
+		if (obj.getId() == chestId) {
+			chestObject.add(obj);
+		}
+
 	}
 
 	@Subscribe

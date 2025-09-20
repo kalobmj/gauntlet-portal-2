@@ -14,7 +14,7 @@ public interface GauntletPortalConfig extends Config
 			description = "Color of the outline",
 			position = 1
 	)
-	default Color outlineColor() { return new Color(0, 255, 255, 200); }
+	default Color outlineColor() { return new Color(255, 0, 0, 200); }
 
 	@Range(min = 1, max = 6)
 	@ConfigItem(
@@ -32,7 +32,7 @@ public interface GauntletPortalConfig extends Config
 			description = "Color of the fill",
 			position = 3
 	)
-	default Color fillColor() { return new Color(0, 255, 255, 40); }
+	default Color fillColor() { return new Color(255, 0, 0, 102); }
 
 	@Range(min = 0, max = 225)
 	@ConfigItem(
@@ -41,45 +41,45 @@ public interface GauntletPortalConfig extends Config
 			description = "Sets opacity of fill color",
 			position = 4
 	)
-	default int fillOpacity() { return 40; }
+	default int fillOpacity() { return 102; }
 
 	// outline color for chest (empty) -> rename, too long
 	@Alpha
 	@ConfigItem(
 			keyName = "chestOutlineEmpty",
-			name = "Chest Outline Empty Color",
+			name = "Chest Outline (Empty)",
 			description = "Outline for chest when it is empty",
 			position = 5
 	)
-	default Color chestOutlineColorEmpty() { return new Color(255, 255, 0, 40); }
+	default Color chestOutlineColorEmpty() { return new Color(255, 255, 0, 200); }
 
 	// fill color for chest (empty)
 	@Alpha
 	@ConfigItem(
 			keyName = "fillColorChestEmpty",
-			name = "Fill Color Chest Empty",
+			name = "Chest Fill (Empty)",
 			description = "Fill color for chest when it is empty",
 			position = 6
 	)
-	default Color fillColorChestEmpty() { return new Color(255, 255, 0, 40); }
+	default Color fillColorChestEmpty() { return new Color(255, 255, 0, 102); }
 
 	// outline color for chest (full) -> rename, too long
 	@Alpha
 	@ConfigItem(
 			keyName = "chestOutlineFull",
-			name = "Chest Outline Full Color",
+			name = "Chest Outline (Full)",
 			description = "Outline for chest when it is full",
 			position = 7
 	)
-	default Color chestOutlineColorFull() { return new Color(0, 128, 0 , 40); }
+	default Color chestOutlineColorFull() { return new Color(0, 255, 3, 200); }
 
-	// fill color for thest (full)
+	// fill color for chest (full)
 	@Alpha
 	@ConfigItem(
 			keyName = "fillColorChestFull",
-			name = "Fill Color Chest Full",
+			name = "Chest Fill (Full)",
 			description = "Fill color for chest when it is full",
 			position = 8
 	)
-	default Color fillColorChestFull() { return new Color(0, 128, 0, 40); }
+	default Color fillColorChestFull() { return new Color(0, 255, 3, 102); }
 }

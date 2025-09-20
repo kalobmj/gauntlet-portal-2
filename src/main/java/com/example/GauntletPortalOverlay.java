@@ -41,6 +41,7 @@ public class GauntletPortalOverlay extends Overlay
     {
         GauntletPortalConfig c = plugin.getConfig();
         Set<GameObject> objs = plugin.getGauntletObjects();
+        Set<GameObject> chestObj = plugin.getChestObject();
 
         if (objs.isEmpty()) { return null; }
 
@@ -60,15 +61,38 @@ public class GauntletPortalOverlay extends Overlay
 
             // logic for filling in will go here
 
+            if (c.fillColor().getAlpha() > 0) {
+                g.setColor(c.fillColor());
+                g.fill(hull);
+            }
+
             // Outline
             g.setColor(c.outlineColor());
             g.draw(hull);
 
-            // have config variables for : portal color, chest color
-            // both colors will have opacity settings
-            // have config variables for fill colors
-            //  will have opacity settings
         }
+
+        // write logic for empty chest, then write logic for closed chest (might have different id's)
+
+        for (GameObject chest : chestObj) {
+
+            if (chest == null || chest.getConvexHull() == null)
+                continue;
+
+            Shape hull = chest.getConvexHull();
+
+            if (c.fillColorChestEmpty().getAlpha() > 0)
+            {
+                g.setColor(c.fillColorChestEmpty());
+                g.fill(hull);
+            }
+
+            // Outline
+            g.setColor(c.chestOutlineColorEmpty());
+            g.draw(hull);
+
+        }
+
         return null;
     }
 }
