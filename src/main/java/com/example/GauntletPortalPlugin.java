@@ -4,10 +4,7 @@ import com.google.common.collect.Sets;
 import com.google.inject.Provides;
 import javax.inject.Inject;
 import lombok.extern.slf4j.Slf4j;
-import net.runelite.api.ChatMessageType;
-import net.runelite.api.Client;
-import net.runelite.api.GameObject;
-import net.runelite.api.GameState;
+import net.runelite.api.*;
 import net.runelite.api.events.GameObjectSpawned;
 import net.runelite.api.events.GameObjectDespawned;
 import net.runelite.api.events.GameStateChanged;
@@ -36,7 +33,8 @@ public class GauntletPortalPlugin extends Plugin
 
 	// Integer Set of object IDs
 	private final Set<Integer> gauntletIds = Set.of(36082, 37340);
-	private final int chestId = 37341;
+	private final int chestId = 36088;
+	// old chestId: 37341
 
 	@Provides
 	GauntletPortalConfig provideConfig(ConfigManager configManager)
@@ -72,10 +70,18 @@ public class GauntletPortalPlugin extends Plugin
 	{
 		GameObject obj = e.getGameObject();
 		if (gauntletIds.contains(obj.getId())) {
+
+			log.info("gameObject: ", obj);
+
 			gauntletObjects.add(obj);
 		}
 
 		if (obj.getId() == chestId) {
+
+			log.info("gameObject: ", obj);
+
+			log.info("client getobjectdefinition", client.getObjectDefinition(obj.getId()));
+
 			chestObject.add(obj);
 		}
 
@@ -93,4 +99,28 @@ public class GauntletPortalPlugin extends Plugin
 			gauntletObjects.clear();
 		}
 	}
+
+	private void logObject(String prefix, GameObject obj)
+	{
+		// Base object definition
+		ObjectComposition comp = client.getObjectDefinition(obj.getId());
+		String name = comp.getName();
+
+		// Try to resolve impostor
+		ObjectComposition imp = comp.getImpostor();
+		if (imp != null)
+		{
+			log.info("[{}] objId={} name={} -> impostorId={} impostorName={}",
+					prefix,
+					obj.getId(),
+					name,
+					imp.getId(),
+					imp.getName());
+		}
+		else
+		{
+			log.info("[{}] objId={} name={} (no impostor)", prefix, obj.getId(), name);
+		}
+	}
+
 }

@@ -39,6 +39,14 @@ public class GauntletPortalOverlay extends Overlay
     // chest does NOT have different id based on if its full or not
         // need to find if theres a way to detect if chest is full or not
 
+    // on examine (full) 36087
+    // on examine (empty) 36088
+
+//    abex — 9/17/2021 2:09 PM
+//    you can getId then getObjectComposition then check the imposter ids/ getImposter
+
+//    @abex Thanks that worked. Calling client.getObjectDefinition(gameObject.getId()).getImpostor() get's me the ObjectComposition that is visible, and I can call ID on that.
+
     @Override
     public Dimension render(Graphics2D g)
     {
