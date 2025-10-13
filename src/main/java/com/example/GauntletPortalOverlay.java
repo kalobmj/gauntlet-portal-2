@@ -34,18 +34,25 @@ public class GauntletPortalOverlay extends Overlay
     // outline it
     // fill it in (optional)
     // get kc (call kc api) (might have to update manually)
-        // - > possibly develop a function to get the api kill count, count when use kills hunleef, then manually update kc (kc api can be slow to update)
-            // -> try to reference other plugin if possible
     // display kc on portal
-    // be able to customize or pick from dropdown menu font type (comic sans)
-    // possibly have 2 different options for chest
-        // options for full / empty chest
+
+    // chest does NOT have different id based on if its full or not
+        // need to find if theres a way to detect if chest is full or not
+
+    // on examine (full) 36087
+    // on examine (empty) 36088
+
+//    abex — 9/17/2021 2:09 PM
+//    you can getId then getObjectComposition then check the imposter ids/ getImposter
+
+//    @abex Thanks that worked. Calling client.getObjectDefinition(gameObject.getId()).getImpostor() get's me the ObjectComposition that is visible, and I can call ID on that.
 
     @Override
     public Dimension render(Graphics2D g)
     {
         GauntletPortalConfig c = plugin.getConfig();
         Set<GameObject> objs = plugin.getGauntletObjects();
+        Set<GameObject> chestObj = plugin.getChestObject();
 
         if (objs.isEmpty()) { return null; }
 
@@ -74,13 +81,29 @@ public class GauntletPortalOverlay extends Overlay
             g.setColor(c.outlineColor());
             g.draw(hull);
 
-            // you will need to split up coloring by each item (figure out graphics)
-
-            // have config variables for : portal color, chest color
-            // both colors will have opacity settings
-            // have config variables for fill colors
-            //  will have opacity settings
         }
+
+        // write logic for empty chest, then write logic for closed chest (might have different id's)
+
+        for (GameObject chest : chestObj) {
+
+            if (chest == null || chest.getConvexHull() == null)
+                continue;
+
+            Shape hull = chest.getConvexHull();
+
+            if (c.fillColorChestEmpty().getAlpha() > 0)
+            {
+                g.setColor(c.fillColorChestEmpty());
+                g.fill(hull);
+            }
+
+            // Outline
+            g.setColor(c.chestOutlineColorEmpty());
+            g.draw(hull);
+
+        }
+
         return null;
     }
 }
