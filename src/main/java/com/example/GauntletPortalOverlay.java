@@ -72,6 +72,10 @@ public class GauntletPortalOverlay extends Overlay
 
             // logic for filling in will go here
 
+            if (c.fillOpacity() > 0) {
+                g.fill(hull);
+            }
+
             if (c.fillColor().getAlpha() > 0) {
                 g.setColor(c.fillColor());
                 g.fill(hull);
@@ -92,14 +96,14 @@ public class GauntletPortalOverlay extends Overlay
 
             Shape hull = chest.getConvexHull();
 
-            if (c.fillColorChestEmpty().getAlpha() > 0)
-            {
-                g.setColor(c.fillColorChestEmpty());
-                g.fill(hull);
-            }
+//            if (c.fillColorChestEmpty().getAlpha() > 0)
+//            {
+//                g.setColor(c.fillColorChestEmpty());
+//                g.fill(hull);
+//            }
 
             // Outline
-            g.setColor(c.chestOutlineColorEmpty());
+//            g.setColor(c.chestOutlineColorEmpty());
             g.draw(hull);
 
         }
